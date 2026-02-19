@@ -1,0 +1,608 @@
+/* ========================================
+   プロ仕様 × 温かみ デザインシステム
+   - ベース: クリーム・ベージュ系
+   - アクセント: 落ち着いた茶（oven-dark）
+   - シャドウ: 温かみのある茶系の薄い影
+   ======================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+  color: #3d3229;
+  background-color: #faf8f5;
+}
+
+/* スクロールアニメーション */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), 
+              transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.scroll-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-reveal-delay-1 {
+  transition-delay: 0.1s;
+}
+
+.scroll-reveal-delay-2 {
+  transition-delay: 0.2s;
+}
+
+.scroll-reveal-delay-3 {
+  transition-delay: 0.3s;
+}
+
+/* ヒーロー：フルスクリーン背景画像・モダン */
+.hero-modern {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 1.5rem 4rem;
+  overflow: hidden;
+}
+
+.hero-modern__bg {
+  position: absolute;
+  inset: 0;
+  background-image: url("./images/yokoyama_tenboudai.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.hero-modern__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+}
+
+.hero-modern__content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 36rem;
+  margin: 0 auto;
+}
+
+.hero-modern__label {
+  font-size: 0.6875rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: #5c4232;
+  margin-bottom: 1.25rem;
+  font-weight: 500;
+  animation: hero-fade-up 0.8s ease-out forwards;
+}
+
+.hero-modern__title {
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #4b3424;
+  margin-bottom: 1.5rem;
+  animation: hero-fade-up 0.8s 0.1s ease-out both;
+}
+
+.hero-modern__title-line {
+  display: inline;
+}
+
+.hero-modern__title-line--accent {
+  color: #5c4232;
+  font-weight: 600;
+  font-size: 0.9em;
+}
+
+.hero-modern__lead {
+  font-size: clamp(0.9375rem, 2.2vw, 1.125rem);
+  line-height: 1.7;
+  color: rgba(75, 52, 36, 0.88);
+  animation: hero-fade-up 0.8s 0.2s ease-out both;
+}
+
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-modern__scroll {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(75, 52, 36, 0.6);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.hero-modern__scroll:hover {
+  color: #4b3424;
+}
+
+.hero-modern__scroll-line {
+  width: 1px;
+  height: 48px;
+  background: linear-gradient(to bottom, currentColor, transparent);
+  border-radius: 2px;
+  animation: hero-scroll-pulse 2s ease-in-out infinite;
+}
+
+@keyframes hero-scroll-pulse {
+  0%, 100% { opacity: 0.5; transform: scaleY(0.8); }
+  50% { opacity: 1; transform: scaleY(1); }
+}
+
+/* セクション背景（温かみのあるオフホワイト・クリーム） */
+.section-gradient-1 {
+  background: linear-gradient(180deg, #fdfcf9 0%, #f9f6f1 50%, #f6f1e9 100%);
+}
+
+.section-gradient-2 {
+  background: linear-gradient(180deg, #f9f6f1 0%, #fdfcf9 50%, #faf8f5 100%);
+}
+
+/* カード：温かみのある白・クリーム＋プロっぽい柔らかい影 */
+.modern-card {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(255, 252, 248, 0.92);
+  border: 1px solid rgba(75, 52, 36, 0.08);
+  box-shadow: 0 4px 24px rgba(75, 52, 36, 0.06);
+}
+
+.modern-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+  transition: left 0.5s;
+}
+
+.modern-card:hover::before {
+  left: 100%;
+}
+
+.modern-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(75, 52, 36, 0.1);
+  border-color: rgba(75, 52, 36, 0.12);
+}
+
+/* 画像ギャラリー */
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.gallery-item::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(75, 52, 36, 0.18) 0%, rgba(227, 211, 184, 0.08) 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 1;
+}
+
+.gallery-item:hover::after {
+  opacity: 1;
+}
+
+.gallery-item img {
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.15);
+}
+
+/* ギャラリー：スマホはグリッド1列、タブレット以上は無限横スクロール */
+.gallery-scroll-wrap {
+  overflow: visible;
+}
+
+.gallery-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+/* スマホ：複製カードは非表示 */
+.gallery-row .gallery-card:nth-child(n+5) {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .gallery-scroll-wrap {
+    overflow: hidden;
+  }
+
+  .gallery-scroll-wrap:hover .gallery-row {
+    animation-play-state: paused;
+  }
+
+  .gallery-row {
+    display: flex;
+    flex-wrap: nowrap;
+    width: max-content;
+    gap: 2rem;
+    align-items: stretch;
+    animation: gallery-infinite-scroll 50s linear infinite;
+    will-change: transform;
+  }
+
+  .gallery-row .gallery-card:nth-child(n+5) {
+    display: flex;
+  }
+
+  .gallery-row .gallery-card {
+    flex-shrink: 0;
+    width: 360px;
+    min-width: 360px;
+  }
+}
+
+@keyframes gallery-infinite-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* ギャラリーカード（写真＋コメント・高さは一番高いカードに揃う） */
+.gallery-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.gallery-card-image {
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.gallery-card-image img {
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gallery-card:hover .gallery-card-image img {
+  transform: scale(1.06);
+}
+
+.gallery-card-body {
+  flex: 1;
+  min-height: 0;
+  border-top: 1px solid rgba(75, 52, 36, 0.06);
+}
+
+/* ナビゲーション（温かみのある半透明） */
+.nav-blur {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: rgba(253, 252, 249, 0.88);
+  border-bottom: 1px solid rgba(75, 52, 36, 0.06);
+}
+
+/* ヘッダーナビリンク：ホバーで下線＋色がはっきり */
+.nav-link {
+  position: relative;
+  color: rgba(75, 52, 36, 0.7);
+  transition: color 0.25s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #5c4232, #c4a574);
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.25s ease;
+}
+
+.nav-link:hover {
+  color: #4b3424;
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* アクセントライン */
+.accent-line {
+  position: relative;
+  display: inline-block;
+}
+
+.accent-line::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #5c4232, #c4a574);
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.scroll-reveal.visible .accent-line::after {
+  transform: scaleX(1);
+}
+
+/* セクション番号 */
+.section-number {
+  font-size: 4rem;
+  font-weight: 700;
+  color: rgba(75, 52, 36, 0.05);
+  line-height: 1;
+  position: absolute;
+  top: -20px;
+  left: 0;
+  font-family: 'Inter', sans-serif;
+}
+
+/* パーティクル背景 */
+.particle-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: rgba(196, 165, 116, 0.35);
+  border-radius: 50%;
+  animation: float-particle 20s infinite ease-in-out;
+}
+
+@keyframes float-particle {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-100vh) translateX(50px);
+  }
+}
+
+/* テキストグラデーション（温かみのある茶系） */
+.text-gradient {
+  background: linear-gradient(135deg, #4b3424 0%, #6b4e3d 40%, #5c4232 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-shift 4s ease-in-out infinite;
+}
+
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% center;
+  }
+  50% {
+    background-position: 100% center;
+  }
+}
+
+/* スクロールインジケーター（温かみのある色） */
+.scroll-indicator {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: rgba(75, 52, 36, 0.08);
+  z-index: 1000;
+}
+
+.scroll-progress {
+  height: 100%;
+  background: linear-gradient(90deg, #5c4232, #c4a574);
+  width: 0%;
+  transition: width 0.1s ease;
+  border-radius: 0 2px 2px 0;
+}
+
+
+/* セクション見出し（プロっぽい余白・行間） */
+.section-heading {
+  letter-spacing: 0.02em;
+  font-weight: 700;
+  color: #3d3229;
+}
+
+/* フッター（少し明るめの茶で温かみ） */
+.footer-warm {
+  background: linear-gradient(180deg, #4b3424 0%, #5c4232 100%);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* プロフィール写真（温かみのある枠・影） */
+.profile-photo {
+  box-shadow: 0 8px 24px rgba(75, 52, 36, 0.12);
+  border: 3px solid rgba(255, 252, 248, 0.9);
+}
+
+/* 今までの人生：タイムライン */
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+}
+
+@media (min-width: 768px) {
+  .timeline {
+    padding-left: 0;
+  }
+}
+
+/* 縦線 */
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0.4rem;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, rgba(92, 66, 50, 0.25), rgba(196, 165, 116, 0.4));
+  border-radius: 2px;
+}
+
+@media (min-width: 768px) {
+  .timeline::before {
+    left: 50%;
+    transform: translateX(-1px);
+  }
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 2.5rem;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+@media (min-width: 768px) {
+  .timeline-item {
+    display: flex;
+    align-items: flex-start;
+    padding-bottom: 3rem;
+  }
+
+  .timeline-item:nth-child(odd) {
+    flex-direction: row-reverse;
+  }
+
+  .timeline-item:nth-child(odd) .timeline-content {
+    margin-right: 0;
+    margin-left: 2rem;
+    text-align: left;
+  }
+}
+
+/* タイムラインの丸（ノード） */
+.timeline-dot {
+  position: absolute;
+  left: 0.4rem;
+  top: 1.5rem;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  background: linear-gradient(135deg, #5c4232, #c4a574);
+  border: 3px solid #faf8f5;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(92, 66, 50, 0.2);
+  z-index: 1;
+}
+
+@media (min-width: 768px) {
+  .timeline-dot {
+    left: 50%;
+    margin-left: -6px;
+    width: 14px;
+    height: 14px;
+    top: 1.75rem;
+  }
+}
+
+/* カード部分 */
+.timeline-content {
+  margin-left: 0;
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .timeline-content {
+    width: calc(50% - 2rem);
+    margin-right: 2rem;
+    margin-top: 0;
+  }
+}
+
+/* これから目指していること：縦線延長上で画面中央に配置 */
+.timeline-item--center .timeline-content {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (min-width: 768px) {
+  .timeline-item--center {
+    flex-direction: column;
+    align-items: center;
+    padding-top: 2rem;
+  }
+
+  .timeline-item--center .timeline-content {
+    margin-left: 0;
+    margin-right: 0;
+    width: 95%;
+    max-width: 56rem;
+    text-align: center;
+  }
+}
+
